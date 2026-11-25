@@ -1,0 +1,24 @@
+# Datasets and large artefacts (never commit)
+*/data/*
+!*/data/README.md
+*.csv
+*.zip
+*.pt
+*.pth
+*.h5
+*.pkl
+*.npy
+*.npz
+cache/
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+venv/
+.venv/
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.synctex.gz

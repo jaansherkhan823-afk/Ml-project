@@ -1,0 +1,13 @@
+numpy
+pandas
+scikit-learn
+matplotlib
+seaborn
+scipy
+jupyter
+nbconvert
+lightgbm
+torch
+torchvision
+pillow
+nltk
