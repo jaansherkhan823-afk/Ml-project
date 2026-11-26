@@ -26,7 +26,9 @@ jupyter notebook
 
 * **A1** downloads nothing: the data ships with scikit-learn.
 * **B3** and **C3** need their datasets placed under `<task>/data/` — see each `data/README.md`.
-* **C3** trains a CNN–LSTM model; a GPU (Kaggle / Colab) is recommended. Hardware and training time are reported in the notebook.
+* **A1** and **B3** were executed on a laptop CPU (≈ 1.5 min and ≈ 11 min).
+* **C3** trains a CNN–LSTM model and was executed on Kaggle (Tesla T4 GPU); see `C3_Image_Captioning/data/README.md`
+  for the Kaggle steps. Hardware and training time are printed in the notebook.
 
 All notebooks fix the random seed (`SEED = 42`) and were executed top to bottom with outputs saved.
 
