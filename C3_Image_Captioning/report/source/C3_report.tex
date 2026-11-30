@@ -2,6 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{graphicx,booktabs,amsmath,amssymb,url,xcolor}
 \usepackage[hidelinks]{hyperref}
+\usepackage{adjustbox}
 \graphicspath{{./}{../../figures/}}
 \setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
 \setlength{\floatsep}{5pt plus 2pt minus 2pt}
@@ -10,8 +11,8 @@
 \begin{document}
 \title{\small\textsc{The University of Lahore $\bullet$ Department of Intelligent Systems $\bullet$ AI-101 Introduction to Artificial Intelligence}\\[2pt]
 \LARGE Task C3: Image Captioning with a CNN Encoder and an LSTM Decoder}
-\author{[Student Name] \;|\; Roll No.\ [RollNo] \;|\; Section [Section]\\
-\small Repository: \url{https://github.com/[username]/AI101-ML-Assignment-[RollNo]} \;|\; Instructor: Dr.\ Muhammad Awais, AI Architect}
+\author{Jaansher \;|\; Roll No.\ 70154626 \;|\; Section B\\
+\small Repository: \url{https://github.com/[username]/AI101-ML-Assignment-70154626} \;|\; Instructor: Dr.\ Muhammad Awais, AI Architect}
 \maketitle
 
 \section{Introduction}
@@ -39,6 +40,7 @@ centre-cropped to 224 and ImageNet-normalised.
 \section{Dataset Statistics}
 \begin{table}[h]\centering\caption{Dataset statistics.}\label{tab:stats}
 \footnotesize
+\begin{adjustbox}{max width=\columnwidth}
 \begin{tabular}{@{}lr@{}}\toprule
 Property & Value\\\midrule
 Images / captions & 8,091 / 40,455\\
@@ -49,7 +51,8 @@ Train tokens covered by kept vocabulary & 97.5\,\%\\
 Test-set OOV token rate & 3.21\,\%\\
 Train / val / test images (split by image) & 6,000 / 1,000 / 1,091\\
 Train / val / test captions & 30,000 / 5,000 / 5,455\\\bottomrule
-\end{tabular}\end{table}
+\end{tabular}
+\end{adjustbox}\end{table}
 The most frequent content words are \emph{dog} (5,981), \emph{man} (5,331), \emph{two} (4,201), \emph{white}
 (3,017) and \emph{black} (2,869): the corpus is dominated by dogs and people.
 
@@ -76,6 +79,7 @@ forcing; early stopping monitors validation cross-entropy, and the best epoch is
 \subsection{Parameter Settings}
 \begin{table}[h]\centering\caption{Model and training settings (both models).}\label{tab:hp}
 \setlength{\tabcolsep}{3pt}\footnotesize
+\begin{adjustbox}{max width=\columnwidth}
 \begin{tabular}{@{}ll@{}}\toprule
 Setting & Value\\\midrule
 Encoder & ResNet-50 / EfficientNet-B0, frozen, pooled features\\
@@ -88,7 +92,8 @@ Max.\ caption length & 34 tokens\\
 Parameters (trainable) & 2.42\,M / 2.23\,M\\
 Hardware & Kaggle, NVIDIA Tesla T4 GPU\\
 Training time & 39.7\,s / 37.8\,s (12 epochs each)\\\bottomrule
-\end{tabular}\end{table}
+\end{tabular}
+\end{adjustbox}\end{table}
 Image features were cached in the working directory; in the reported run they were loaded from that cache, and the whole
 notebook ran in 2.7 minutes.
 
@@ -97,6 +102,7 @@ notebook ran in 2.7 minutes.
 \begin{table}[h]\centering\caption{Corpus BLEU on the 1,091 test images (5 references each), average caption length and
 number of distinct words used. Best in bold.}\label{tab:res}
 \setlength{\tabcolsep}{2.4pt}\footnotesize
+\begin{adjustbox}{max width=\columnwidth}
 \begin{tabular}{@{}llcccccc@{}}\toprule
 Model & Decoding & B-1 & B-2 & B-3 & B-4 & Len. & Words\\\midrule
 1: ResNet-50 & greedy & 0.573 & 0.395 & 0.264 & 0.174 & 11.06 & \textbf{433}\\
@@ -106,7 +112,8 @@ Model & Decoding & B-1 & B-2 & B-3 & B-4 & Len. & Words\\\midrule
  & beam 3 & 0.604 & 0.420 & 0.286 & 0.192 & 10.10 & 375\\
  & beam 5 & 0.610 & 0.428 & 0.294 & \textbf{0.200} & 9.42 & 371\\\midrule
 \multicolumn{7}{@{}l}{Distinct words in the human references of the test images} & 3,338\\\bottomrule
-\end{tabular}\end{table}
+\end{tabular}
+\end{adjustbox}\end{table}
 
 \begin{figure}[h]\centering
 \includegraphics[width=0.86\columnwidth]{C3_loss_curves.png}

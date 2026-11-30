@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Student name | [Student Name] |
-| Roll number | [RollNo] |
-| Section | [Section] |
+| Student name | Jaansher |
+| Roll number | 70154626 |
+| Section | B |
 | Instructor | Dr. Muhammad Awais |
 
 ## Graded tasks

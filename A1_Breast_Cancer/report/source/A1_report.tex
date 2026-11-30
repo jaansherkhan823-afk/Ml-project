@@ -2,6 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{graphicx,booktabs,amsmath,amssymb,url,xcolor}
 \usepackage[hidelinks]{hyperref}
+\usepackage{adjustbox}
 \graphicspath{{./}{../../figures/}}
 \setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
 \setlength{\floatsep}{5pt plus 2pt minus 2pt}
@@ -10,8 +11,8 @@
 \begin{document}
 \title{\small\textsc{The University of Lahore $\bullet$ Department of Intelligent Systems $\bullet$ AI-101 Introduction to Artificial Intelligence}\\[2pt]
 \LARGE Task A1: Breast Cancer Diagnosis from Cell-Nucleus Measurements}
-\author{[Student Name] \;|\; Roll No.\ [RollNo] \;|\; Section [Section]\\
-\small Repository: \url{https://github.com/[username]/AI101-ML-Assignment-[RollNo]} \;|\; Instructor: Dr.\ Muhammad Awais, AI Architect}
+\author{Jaansher \;|\; Roll No.\ 70154626 \;|\; Section B\\
+\small Repository: \url{https://github.com/[username]/AI101-ML-Assignment-70154626} \;|\; Instructor: Dr.\ Muhammad Awais, AI Architect}
 \maketitle
 
 \section{Introduction}
@@ -42,6 +43,7 @@ The features are highly redundant: 21 feature pairs have $|r|>0.9$, forming four
 radius/perimeter/area in both the \emph{mean} and \emph{worst} statistics ($r = 0.998$ for mean radius vs.\ perimeter).
 
 \begin{table}[h]\centering\caption{Dataset statistics.}\label{tab:stats}
+\begin{adjustbox}{max width=\columnwidth}
 \begin{tabular}{@{}lr@{}}\toprule
 Property & Value\\\midrule
 Samples (after cleaning) & 569\\
@@ -51,7 +53,8 @@ Class distribution & 212 M (37.3\,\%) / 357 B (62.7\,\%)\\
 Missing values / duplicate rows & 0\,\% / 0\\
 Feature pairs with $|r|>0.9$ & 21 (4 groups)\\
 Train / test (stratified) & 455 / 114\\\bottomrule
-\end{tabular}\end{table}
+\end{tabular}
+\end{adjustbox}\end{table}
 
 \begin{figure}[h]\centering
 \includegraphics[width=0.92\columnwidth]{A1_correlation_heatmap.png}
@@ -75,6 +78,7 @@ by CV F1; the test set was used once. The threshold was chosen on out-of-fold tr
 \subsection{Parameter Settings}
 \begin{table}[h]\centering\caption{Hyperparameter search (5-fold CV, F1).}\label{tab:hp}
 \setlength{\tabcolsep}{3pt}\footnotesize
+\begin{adjustbox}{max width=\columnwidth}
 \begin{tabular}{@{}lll@{}}\toprule
 Model & Search space & Selected\\\midrule
 Log.\ Reg. & $C\in\{10^{-3},\dots,10^{2}\}$ & $C=1$\\
@@ -83,7 +87,8 @@ $k$-NN & $k\in\{3,\dots,15\}$, weights uniform/distance & $k=3$, uniform\\
 Random F. & trees $\{200,500\}$, depth $\{\text{None},5,10\}$, max\_feat.\ $\{\sqrt{d},0.3\}$ & 200, None, 0.3\\
 Grad.\ Boost. & trees $\{100,300\}$, lr $\{0.05,0.1\}$, depth $\{2,3\}$ & 300, 0.05, 2\\
 MLP & hidden $\{(16),(32),(32,16)\}$, $\alpha\in\{10^{-4},10^{-2},1\}$ & (32), $\alpha=1$\\\bottomrule
-\end{tabular}\end{table}
+\end{tabular}
+\end{adjustbox}\end{table}
 The MLP uses Adam, early stopping (10\,\% validation), max.\ 2000 iterations. Everything ran on a laptop CPU
 (Intel, no GPU); the full notebook runs in about 1.5 minutes.
 
@@ -92,6 +97,7 @@ The MLP uses Adam, early stopping (10\,\% validation), max.\ 2000 iterations. Ev
 \begin{table}[h]\centering\caption{Test-set results (threshold 0.5, malignant = positive). CV F1 is mean $\pm$ std over
 5 training folds. Best value in bold.}\label{tab:res}
 \setlength{\tabcolsep}{2.6pt}\footnotesize
+\begin{adjustbox}{max width=\columnwidth}
 \begin{tabular}{@{}lccccccc@{}}\toprule
 Model & CV F1 & Acc. & Prec. & Rec. & F1 & AUC & FN/FP\\\midrule
 Majority dummy & 0.000 & 0.632 & 0.000 & 0.000 & 0.000 & 0.500 & 42/0\\
@@ -101,7 +107,8 @@ $k$-NN & .963$\pm$.025 & 0.939 & 0.973 & 0.857 & 0.911 & 0.983 & 6/1\\
 Random F. & .961$\pm$.023 & \textbf{0.974} & \textbf{1.000} & 0.929 & 0.963 & 0.993 & 3/0\\
 Grad.\ Boost. & .962$\pm$.015 & 0.965 & \textbf{1.000} & 0.905 & 0.950 & 0.993 & 4/0\\
 MLP & .885$\pm$.041 & \textbf{0.974} & 0.954 & \textbf{0.976} & \textbf{0.965} & \textbf{0.998} & 1/2\\\bottomrule
-\end{tabular}\end{table}
+\end{tabular}
+\end{adjustbox}\end{table}
 
 \begin{figure}[h]\centering
 \includegraphics[width=0.85\columnwidth]{A1_threshold_study.png}
@@ -111,11 +118,13 @@ MLP & .885$\pm$.041 & \textbf{0.974} & 0.954 & \textbf{0.976} & \textbf{0.965} &
 
 \begin{table}[h]\centering\caption{Threshold study for the SVM (test set).}\label{tab:thr}
 \setlength{\tabcolsep}{3.5pt}\footnotesize
+\begin{adjustbox}{max width=\columnwidth}
 \begin{tabular}{@{}lcccccc@{}}\toprule
 Threshold & OOF rec. & Rec. & Prec. & F1 & FN & FP\\\midrule
 0.500 (default) & 0.965 & 0.929 & 1.000 & 0.963 & 3 & 0\\
 0.141 (OOF rec.\ $\ge$0.98) & 0.982 & \textbf{0.976} & 0.872 & 0.921 & 1 & 6\\\bottomrule
-\end{tabular}\end{table}
+\end{tabular}
+\end{adjustbox}\end{table}
 
 \subsection{Analysis}
 \textbf{Best model and why accuracy misleads.} The SVM (RBF) had the best CV F1 (0.967, lowest variance) and was chosen

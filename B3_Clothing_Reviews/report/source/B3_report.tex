@@ -2,6 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{graphicx,booktabs,amsmath,amssymb,url,xcolor}
 \usepackage[hidelinks]{hyperref}
+\usepackage{adjustbox}
 \graphicspath{{./}{../../figures/}}
 \setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
 \setlength{\floatsep}{5pt plus 2pt minus 2pt}
@@ -10,8 +11,8 @@
 \begin{document}
 \title{\small\textsc{The University of Lahore $\bullet$ Department of Intelligent Systems $\bullet$ AI-101 Introduction to Artificial Intelligence}\\[2pt]
 \LARGE Task B3: Predicting Star Ratings of E-Commerce Clothing Reviews}
-\author{[Student Name] \;|\; Roll No.\ [RollNo] \;|\; Section [Section]\\
-\small Repository: \url{https://github.com/[username]/AI101-ML-Assignment-[RollNo]} \;|\; Instructor: Dr.\ Muhammad Awais, AI Architect}
+\author{Jaansher \;|\; Roll No.\ 70154626 \;|\; Section B\\
+\small Repository: \url{https://github.com/[username]/AI101-ML-Assignment-70154626} \;|\; Instructor: Dr.\ Muhammad Awais, AI Architect}
 \maketitle
 
 \section{Introduction}
@@ -45,6 +46,7 @@ The ratings are skewed towards 5 stars (Fig.~\ref{fig:eda}). Review length diffe
 
 \begin{table}[h]\centering\caption{Dataset statistics (after cleaning).}\label{tab:stats}
 \footnotesize
+\begin{adjustbox}{max width=\columnwidth}
 \begin{tabular}{@{}lr@{}}\toprule
 Property & Value\\\midrule
 Samples & 22,641\\
@@ -57,7 +59,8 @@ Vocabulary (word types) & 14,607\\
 Age (mean $\pm$ sd, range) & 43.3 $\pm$ 12.3, 18--99\\
 Division / department / class values & 4 / 7 / 21\\
 Train / validation / test & 15,848 / 3,396 / 3,397\\\bottomrule
-\end{tabular}\end{table}
+\end{tabular}
+\end{adjustbox}\end{table}
 
 \begin{figure}[h]\centering
 \includegraphics[width=\columnwidth]{B3_eda.png}
@@ -80,6 +83,7 @@ early stopping on validation log-loss. Each tuned model was evaluated once on th
 \subsection{Parameter Settings}
 \begin{table}[h]\centering\caption{Hyperparameter search (validation macro-F1).}\label{tab:hp}
 \setlength{\tabcolsep}{3pt}\footnotesize
+\begin{adjustbox}{max width=\columnwidth}
 \begin{tabular}{@{}lll@{}}\toprule
 Model & Search space & Selected (no cw / balanced)\\\midrule
 Log.\ Reg. & vocab $\{5k,20k\}$, $C\in\{0.5,1,2,4,8\}$ & 5k, $C$=8 / \textbf{20k, $C$=2}\\
@@ -87,13 +91,15 @@ Linear SVM & vocab $\{5k,20k\}$, $C\in\{.01,.03,.1,.3\}$ & 5k, $C$=0.3 / 20k, $C
 LightGBM & vocab 5k, leaves $\{15,31\}$, lr 0.1, & 31, 82 trees / 15, 288 trees\\
  & $\le$1000 trees, early stop 30, & \\
  & subsample 0.8, colsample 0.3 & \\\bottomrule
-\end{tabular}\end{table}
+\end{tabular}
+\end{adjustbox}\end{table}
 Hardware: laptop CPU (Intel, no GPU); the full notebook runs in 10.6 minutes.
 
 \section{Results and Analysis}
 \subsection{Results}
 \begin{table}[h]\centering\caption{Test-set results (3,397 reviews). cw = class weighting. Best in bold.}\label{tab:res}
 \setlength{\tabcolsep}{3pt}\footnotesize
+\begin{adjustbox}{max width=\columnwidth}
 \begin{tabular}{@{}lccccc@{}}\toprule
 Model & Val m-F1 & Acc. & Macro-F1 & Wtd-F1 & Ord.\ MAE\\\midrule
 Majority (always 5) & -- & 0.554 & 0.143 & 0.395 & 0.816\\
@@ -103,7 +109,8 @@ Linear SVM & 0.440 & 0.649 & 0.433 & 0.623 & 0.449\\
 Linear SVM + cw & 0.493 & \textbf{0.655} & 0.485 & 0.645 & \textbf{0.432}\\
 LightGBM & 0.436 & 0.650 & 0.427 & 0.619 & 0.459\\
 LightGBM + cw & 0.469 & 0.631 & 0.478 & 0.636 & 0.453\\\bottomrule
-\end{tabular}\end{table}
+\end{tabular}
+\end{adjustbox}\end{table}
 
 \begin{figure}[h]\centering
 \includegraphics[width=\columnwidth]{B3_confusion_matrix.png}
@@ -112,6 +119,7 @@ LightGBM + cw & 0.469 & 0.631 & 0.478 & 0.636 & 0.453\\\bottomrule
 
 \begin{table}[h]\centering\caption{Ablation (LR + cw, re-tuned per feature set) and 3-class re-framing (test set).}\label{tab:abl}
 \setlength{\tabcolsep}{3pt}\footnotesize
+\begin{adjustbox}{max width=\columnwidth}
 \begin{tabular}{@{}lcccc@{}}\toprule
 Features / framing & Acc. & Macro-F1 & Wtd-F1 & Ord.\ MAE\\\midrule
 Structured only (35 feat.) & 0.280 & 0.203 & 0.321 & 1.475\\
@@ -119,7 +127,8 @@ Text only (20k) & 0.639 & 0.491 & 0.647 & 0.442\\
 Combined (20,035) & \textbf{0.641} & \textbf{0.493} & \textbf{0.649} & \textbf{0.440}\\\midrule
 5-class model collapsed to 3 & \textbf{0.820} & 0.635 & -- & --\\
 3-class model (neg/neu/pos) & 0.813 & \textbf{0.653} & 0.828 & --\\\bottomrule
-\end{tabular}\end{table}
+\end{tabular}
+\end{adjustbox}\end{table}
 
 \subsection{Analysis}
 \textbf{Effect of class weighting.} Balanced weights raised macro-F1 for every model (LR 0.442$\rightarrow$0.493, SVM
